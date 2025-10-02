@@ -1,0 +1,51 @@
+﻿@model BioNatural.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del Producto";
+}
+
+<div class="container mt-4">
+    <h1 class="display-6 fw-bold text-primary mb-4">
+        <i class="fas fa-eye"></i> Detalle del Producto
+    </h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Nombre</dt>
+                <dd class="col-sm-9">@Model.Nombre</dd>
+
+                <dt class="col-sm-3">Descripción</dt>
+                <dd class="col-sm-9">@Model.Descripcion</dd>
+
+                <dt class="col-sm-3">Precio</dt>
+                <dd class="col-sm-9">$@Model.Precio.ToString("F2")</dd>
+
+                <dt class="col-sm-3">Stock</dt>
+                <dd class="col-sm-9">@Model.Stock</dd>
+
+                <dt class="col-sm-3">Categoría</dt>
+                <dd class="col-sm-9">@Model.Categoria?.Nombre</dd>
+
+                <dt class="col-sm-3">Proveedor</dt>
+                <dd class="col-sm-9">@Model.Proveedor?.Nombre</dd>
+
+                <dt class="col-sm-3">Imagen</dt>
+                <dd class="col-sm-9">
+                    <img src="@(Model.ImagenUrl ?? "https://via.placeholder.com/150x150?text=P")" alt="@Model.Nombre" class="img-thumbnail" style="max-width:200px;">
+                </dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
